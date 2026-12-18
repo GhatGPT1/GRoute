@@ -33,15 +33,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      
-
       - name: Install NDK and platform tools
         run: |
-          sdkmanager --install "ndk;${NDK_VERSION}" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1"
-          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
-
+         export PATH=$PATH:/usr/local/lib/android/sdk/cmdline-tools/latest/bin
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+         sdkmanager --install "ndk;${NDK_VERSION}" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1"
+         echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+         echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
       - name: Verify strongSwan generated sources
         run: |
           missing=0
